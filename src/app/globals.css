@@ -820,3 +820,22 @@ body p{font-size:16px}
 @media(prefers-reduced-motion:reduce){
   .hero-photo .hero-slide{transition:none}
 }
+
+
+/* Temporary bank-transfer donation popup while online payment integration is prepared. */
+.donation-bank-transfer{display:flex;flex-direction:column;gap:19px;padding:2px 0 8px}
+.donation-bank-intro .eyebrow{font-size:10px;color:#ee3135;font-weight:800;letter-spacing:.14em}
+.donation-bank-intro h2{margin:7px 0 6px;color:#041968;font-size:clamp(22px,3vw,29px);line-height:1.2}
+.donation-bank-intro p,.donation-bank-instructions p{margin:0;color:#66728a;font-size:13px;line-height:1.7}
+.donation-bank-details{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e2e8f2;border-radius:10px;overflow:hidden}
+.donation-bank-details>div{display:flex;flex-direction:column;gap:5px;padding:13px 15px;border-bottom:1px solid #e9edf4}
+.donation-bank-details>div:nth-child(odd){border-right:1px solid #e9edf4}
+.donation-bank-details>div:nth-last-child(-n+2){border-bottom:0}
+.donation-bank-details span{color:#77829a;font-size:11px;font-weight:700}
+.donation-bank-details strong{color:#041968;font-size:13px}
+.donation-bank-instructions{padding:17px 18px;border-radius:10px;background:#f5f7fb}
+.donation-bank-instructions h3{margin:0 0 10px;color:#041968;font-size:15px}
+.donation-bank-instructions ol{margin:0 0 10px;padding-left:19px;color:#596681;font-size:12px;line-height:1.8}
+.donation-bank-instructions a{color:#041968;font-weight:800;overflow-wrap:anywhere}
+.donation-bank-thanks{margin:0;color:#041968;font-size:13px;font-weight:800;line-height:1.6;text-align:center}
+@media(max-width:520px){.donation-bank-details{grid-template-columns:1fr}.donation-bank-details>div,.donation-bank-details>div:nth-child(odd){border-right:0;border-bottom:1px solid #e9edf4}.donation-bank-details>div:last-child{border-bottom:0}}
