@@ -923,3 +923,9 @@ body p{font-size:16px}
   .donation-bank-details>div,.donation-bank-details>div:nth-child(odd){padding:4px 6px}
   .donation-bank-details strong{font-size:9px}
 }
+
+
+/* Center the children in the homepage hero on mobile screens. */
+@media(max-width:760px){
+  .hero-photo .hero-slide{object-position:50% center;}
+}
