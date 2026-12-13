@@ -85,21 +85,21 @@ export default function DonateForm({ triggerClassName = "button button-red donat
             <div className="donation-bank-intro">
               <span className="eyebrow">BANK TRANSFER</span>
               <h2 id="donation-bank-title">Donate directly to our bank account</h2>
-              <p>Make your contribution using the account details below. We will update the banking information here once it has been provided.</p>
+              <p>Make your contribution using the bank details below. After payment, email your proof of payment to our team.</p>
             </div>
             <div className="donation-bank-details">
-              <div><span>Account Name</span><strong>To be provided</strong></div>
-              <div><span>Account Number</span><strong>To be provided</strong></div>
-              <div><span>Currency</span><strong>To be provided</strong></div>
-              <div><span>Branch Name</span><strong>To be provided</strong></div>
-              <div><span>Branch Code</span><strong>To be provided</strong></div>
-              <div><span>Swift Code</span><strong>To be provided</strong></div>
-              <div><span>Sort Code</span><strong>To be provided</strong></div>
+              <div><span>Bank Name</span><strong>First National Bank Zambia</strong></div>
+              <div><span>Account Name</span><strong>REACH ONE CHILD FOUNDATION</strong></div>
+              <div><span>Account Number</span><strong>63213096810</strong></div>
+              <div><span>Currency</span><strong>KWACHA</strong></div>
+              <div><span>Branch Name</span><strong>INDUSTRIAL</strong></div>
+              <div><span>Branch Code</span><strong>260026</strong></div>
+              <div><span>Swift Code</span><strong>FIRNZMLX</strong></div>
             </div>
             <div className="donation-bank-instructions">
               <h3>How to complete your donation</h3>
               <ol>
-                <li>Transfer your donation using the bank details above once they are available.</li>
+                <li>Transfer your donation to the First National Bank Zambia account listed above.</li>
                 <li>Keep your proof of payment for your records.</li>
                 <li>Email your proof of payment to <a href="mailto:reach1childfoundation@gmail.com">reach1childfoundation@gmail.com</a>.</li>
               </ol>
