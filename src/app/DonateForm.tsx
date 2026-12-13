@@ -81,7 +81,32 @@ export default function DonateForm({ triggerClassName = "button button-red donat
             <div className="donation-modal-title-wrap"><h2 id="donation-modal-title">Give a child the chance to <em>learn, grow and thrive.</em></h2></div>
             <button className="involved-modal-close" type="button" disabled={submitting} onClick={closeModal}>Close</button>
           </div>
-          <form className="donation-form donation-wizard" noValidate onSubmit={submit}>
+          {true ? <section className="donation-bank-transfer" aria-labelledby="donation-bank-title">
+            <div className="donation-bank-intro">
+              <span className="eyebrow">BANK TRANSFER</span>
+              <h2 id="donation-bank-title">Donate directly to our bank account</h2>
+              <p>Make your contribution using the account details below. We will update the banking information here once it has been provided.</p>
+            </div>
+            <div className="donation-bank-details">
+              <div><span>Account Name</span><strong>To be provided</strong></div>
+              <div><span>Account Number</span><strong>To be provided</strong></div>
+              <div><span>Currency</span><strong>To be provided</strong></div>
+              <div><span>Branch Name</span><strong>To be provided</strong></div>
+              <div><span>Branch Code</span><strong>To be provided</strong></div>
+              <div><span>Swift Code</span><strong>To be provided</strong></div>
+              <div><span>Sort Code</span><strong>To be provided</strong></div>
+            </div>
+            <div className="donation-bank-instructions">
+              <h3>How to complete your donation</h3>
+              <ol>
+                <li>Transfer your donation using the bank details above once they are available.</li>
+                <li>Keep your proof of payment for your records.</li>
+                <li>Email your proof of payment to <a href="mailto:reach1childfoundation@gmail.com">reach1childfoundation@gmail.com</a>.</li>
+              </ol>
+              <p>Please include your name and the purpose of your donation in your email.</p>
+            </div>
+            <p className="donation-bank-thanks">Thank you for helping every child access the opportunity to learn, grow and thrive.</p>
+          </section> : <form className="donation-form donation-wizard" noValidate onSubmit={submit}>
     <div className="donation-steps" aria-label="Donation progress">
       {[["1","Your gift"],["2","Your details"],["3","Payment"]].map(([number,label],index)=><div key={number} className={"donation-step"+(step===index+1?" active":step>index+1?" complete":"")}><span>{number}</span><small>{label}</small></div>)}
     </div>
@@ -125,7 +150,7 @@ export default function DonateForm({ triggerClassName = "button button-red donat
       {feedback&&<p className={"donation-feedback"+(sent?" success":"")} role="status">{feedback}</p>}
       {!sent&&<><div className="donation-step-actions"><button className="donation-back-button" type="button" onClick={()=>{setFeedback("");setStep(2);}}>Back</button><button className="button button-red donation-submit" type="submit" disabled={submitting}>{submitting?"Submitting…":"Submit donation intention"}</button></div><p className="donation-secure-note">After submitting, we’ll email you a verification link. Your donation intention reaches the R1CF team only after you verify your email. This does not process a payment.</p></>}
     </section>}
-          </form>
+          </form>}
         </section>
       </div>,
       document.body
