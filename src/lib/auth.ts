@@ -4,7 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
 
 export const dbPool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.CMS_DATABASE_URL || process.env.DATABASE_URL,
   max: 5,
   idleTimeoutMillis: 10_000,
   connectionTimeoutMillis: 8_000,
