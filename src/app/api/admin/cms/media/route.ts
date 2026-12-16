@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbPool } from "@/lib/auth";
 import { cleanCmsText, getCmsActor } from "@/lib/cms";
+import sharp from "sharp";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -99,12 +100,36 @@ export async function POST(request: Request) {
     if (dimensions.width > MAX_DIMENSION || dimensions.height > MAX_DIMENSION || dimensions.width * dimensions.height > MAX_PIXELS) {
       return NextResponse.json({ error: "Image dimensions are too large. Use an image no larger than 8,000 pixels per side or 40 megapixels." }, { status: 413 });
     }
+
+    // Decode and re-encode uploads before storage. This strips EXIF and other
+    // ancillary metadata and ensures stored bytes are a fresh image encoding.
+    let safeBytes: Buffer;
+    try {
+      const metadata = await sharp(bytes, { animated: file.type === "image/gif", limitInputPixels: MAX_PIXELS }).metadata();
+      const pages = metadata.pages ?? 1;
+      const pageHeight = metadata.pageHeight ?? metadata.height ?? dimensions.height;
+      const totalPixels = (metadata.width ?? dimensions.width) * pageHeight * pages;
+      if (pages > 100 || totalPixels > MAX_PIXELS) {
+        return NextResponse.json({ error: "Animated images may contain no more than 100 frames or 40 megapixels in total." }, { status: 413 });
+      }
+      const processor = sharp(bytes, { animated: file.type === "image/gif", limitInputPixels: MAX_PIXELS }).rotate();
+      if (file.type === "image/jpeg") safeBytes = await processor.jpeg({ quality: 85, mozjpeg: true }).toBuffer();
+      else if (file.type === "image/png") safeBytes = await processor.png({ compressionLevel: 9 }).toBuffer();
+      else if (file.type === "image/webp") safeBytes = await processor.webp({ quality: 85 }).toBuffer();
+      else safeBytes = await processor.gif().toBuffer();
+    } catch {
+      return NextResponse.json({ error: "The image could not be safely decoded. Please upload a valid JPG, PNG, WebP or GIF." }, { status: 415 });
+    }
+    if (safeBytes.length === 0 || safeBytes.length > MAX_BYTES) {
+      return NextResponse.json({ error: "The processed image must be no larger than 4 MB." }, { status: 413 });
+    }
+
     const folder = cleanCmsText(form.get("folder"), 80) || "Uncategorised";
     const alt = cleanCmsText(form.get("altText"), 240);
     const filename = file.name.replace(/[\\/\\u0000-\\u001f\\u007f]/g, "").slice(0, 180) || "uploaded-image";
     const result = await dbPool.query(
       "INSERT INTO public.cms_media (filename,mime_type,byte_size,data,alt_text,folder,created_by) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id,filename,mime_type,byte_size,alt_text,folder,created_at",
-      [filename, file.type, bytes.length, bytes, alt, folder, actor.email]
+      [filename, file.type, safeBytes.length, safeBytes, alt, folder, actor.email]
     );
     return NextResponse.json({ media: result.rows[0] }, { status: 201 });
   } catch (error) {
